@@ -2,739 +2,678 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LVN — Preview</title>
+  <meta name="viewport" content="width=1440" />
+  <title>LVN — Boxer Brief</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <style>
-    /* ── Tokens ─────────────────────────────────────────────── */
+    /* ── Tokens ──────────────────────────────────────────── */
     :root {
-      --color-bg-primary:       #F5F0EB;
-      --color-bg-secondary:     #EDE7DF;
-      --color-bg-inverse:       #1A1A1A;
-      --color-text-primary:     #1A1A1A;
-      --color-text-secondary:   #5C5650;
-      --color-text-inverse:     #F5F0EB;
-      --color-text-disabled:    #B0A89E;
-      --color-accent:           #C8704A;
-      --color-accent-hover:     #B05E3A;
-      --color-accent-subtle:    #F0DDD4;
-      --color-secondary:        #8A9E8C;
-      --color-secondary-subtle: #DDE8DE;
-      --color-border:           #D9D2C9;
-      --color-border-strong:    #A89E94;
+      --bg:          #F5F0EB;
+      --bg-2:        #EDE7DF;
+      --bg-dark:     #1A1A1A;
+      --text:        #1A1A1A;
+      --text-2:      #5C5650;
+      --text-3:      #B0A89E;
+      --text-inv:    #F5F0EB;
+      --accent:      #C8704A;
+      --accent-h:    #B05E3A;
+      --accent-sub:  #F0DDD4;
+      --sage:        #8A9E8C;
+      --sage-sub:    #DDE8DE;
+      --border:      #D9D2C9;
+      --border-2:    #A89E94;
 
-      --font-display: "Playfair Display", Georgia, serif;
-      --font-body:    "Heebo", system-ui, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans:  "Heebo", system-ui, sans-serif;
 
-      --text-xs:   0.64rem;
-      --text-sm:   0.8rem;
-      --text-base: 1rem;
-      --text-md:   1.25rem;
-      --text-lg:   1.563rem;
-      --text-xl:   1.953rem;
-      --text-2xl:  2.441rem;
-
-      --tracking-widest: 0.12em;
-      --tracking-wide:   0.06em;
-
-      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease: cubic-bezier(.4,0,.2,1);
     }
 
-    /* ── Reset ──────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; }
-    body {
-      font-family: var(--font-body);
-      background: var(--color-bg-primary);
-      color: var(--color-text-primary);
+
+    html, body {
+      height: 100%;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
+      font-size: 15px;
     }
+
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; font-family: inherit; border: none; background: none; }
-    img { display: block; max-width: 100%; }
 
-    /* ── Announcement bar ───────────────────────────────────── */
-    .announcement {
-      background: var(--color-bg-inverse);
-      color: var(--color-text-inverse);
+    /* ── Announcement ─────────────────────────────────── */
+    .bar {
+      background: var(--bg-dark);
+      color: var(--text-inv);
       text-align: center;
-      padding: 10px 16px;
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-wide);
+      padding: 9px;
+      font-size: 11px;
+      letter-spacing: .1em;
     }
 
-    /* ── Header ─────────────────────────────────────────────── */
-    header {
-      display: flex;
+    /* ── Header ───────────────────────────────────────── */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-bg-primary);
+      padding: 0 56px;
+      height: 68px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
     }
 
-    .logo {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      font-weight: 400;
-      letter-spacing: var(--tracking-wide);
-    }
-
-    nav {
+    .header-nav {
       display: flex;
-      gap: 40px;
+      gap: 36px;
     }
-
-    nav a {
-      font-size: var(--text-sm);
-      letter-spacing: var(--tracking-widest);
+    .header-nav a {
+      font-size: 11px;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--color-text-secondary);
-      transition: color 180ms var(--ease);
+      color: var(--text-2);
+      transition: color 150ms;
+      padding-bottom: 2px;
       position: relative;
-      padding-bottom: 4px;
     }
-    nav a::after {
+    .header-nav a::after {
       content: '';
       position: absolute;
-      bottom: 0; right: 0;
+      bottom: -1px; right: 0;
       width: 0; height: 1px;
-      background: var(--color-accent);
-      transition: width 220ms var(--ease);
+      background: var(--accent);
+      transition: width 200ms var(--ease);
     }
-    nav a:hover { color: var(--color-text-primary); }
-    nav a:hover::after, nav a.active::after { width: 100%; }
-    nav a.active { color: var(--color-text-primary); }
+    .header-nav a:hover { color: var(--text); }
+    .header-nav a:hover::after,
+    .header-nav a.on::after { width: 100%; }
+    .header-nav a.on { color: var(--text); }
 
-    .header-actions {
+    .logo {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: .08em;
+      text-align: center;
+      justify-self: center;
+    }
+
+    .header-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+    }
+    .header-right a {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--text-2);
+      transition: color 150ms;
+    }
+    .header-right a:hover { color: var(--text); }
+
+    .cart-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 6px;
     }
-    .header-actions a {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-    }
-    .cart-badge {
-      position: relative;
-    }
-    .cart-badge span {
-      position: absolute;
-      top: -6px; left: -6px;
-      background: var(--color-accent);
-      color: white;
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
       font-size: 10px;
-      width: 16px; height: 16px;
+      font-weight: 600;
+      width: 18px; height: 18px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* ── Hero strip ─────────────────────────────────────────── */
-    .hero-strip {
-      background: var(--color-bg-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 64px;
-      padding: 40px 48px;
-      border-bottom: 1px solid var(--color-border);
+    /* ── Page shell ───────────────────────────────────── */
+    .page {
+      display: grid;
+      /* RTL: column 1 = right (gallery), column 2 = left (panel) */
+      grid-template-columns: 1fr 480px;
+      height: calc(100vh - 97px); /* subtract bar + header */
     }
-    .hero-strip h1 {
-      font-family: var(--font-display);
-      font-size: var(--text-2xl);
-      font-weight: 400;
-      max-width: 320px;
-      line-height: 1.2;
+
+    /* ── Gallery ──────────────────────────────────────── */
+    .gallery {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      background: var(--bg-2);
+      overflow: hidden;
     }
-    .hero-strip p {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-      max-width: 340px;
-    }
-    .fit-tags {
+
+    .thumbs {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .fit-tag {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-    }
-    .fit-tag-num {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-      color: var(--color-accent);
-      width: 36px;
-    }
-
-    /* ── Product section ─────────────────────────────────────── */
-    .product-layout {
-      display: grid;
-      grid-template-columns: 1fr 440px;
-      min-height: calc(100vh - 180px);
-    }
-
-    /* Gallery */
-    .gallery {
-      background: var(--color-bg-secondary);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 2px;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
     }
-    .gallery-main {
-      grid-column: 1 / -1;
-      aspect-ratio: 4/3;
-      background: var(--color-bg-secondary);
+    .thumb {
+      flex-shrink: 0;
+      height: 96px;
+      background: var(--bg-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 2px solid var(--color-bg-primary);
+      cursor: pointer;
+      transition: opacity 150ms;
       position: relative;
       overflow: hidden;
     }
-    .gallery-placeholder {
+    .thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #DDD4C8 0%, #C4B8AA 100%);
+    }
+    .thumb.t2::before { background: linear-gradient(160deg, #CEC6BC 0%, #B8ADA0 100%); }
+    .thumb.t3::before { background: linear-gradient(160deg, #D8CEC4 0%, #C0B4A8 100%); }
+    .thumb.t4::before { background: linear-gradient(160deg, #E4D8CC 0%, #CCBCB0 100%); }
+    .thumb:hover { opacity: .75; }
+    .thumb.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .thumb-label {
+      position: relative;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    .main-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .main-img-fill {
       width: 100%;
       height: 100%;
+      background: linear-gradient(160deg, #DDD4C8 0%, #C4B8AA 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #E8E0D6 0%, #D4C8BC 100%);
     }
-    .gallery-placeholder-text {
-      font-family: var(--font-display);
-      font-size: var(--text-2xl);
-      color: var(--color-text-disabled);
-      letter-spacing: var(--tracking-wide);
+    .main-img-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 80px;
+      color: rgba(90,75,60,.18);
+      letter-spacing: .04em;
+      user-select: none;
     }
-    .gallery-thumb {
-      aspect-ratio: 1;
-      background: linear-gradient(135deg, #E8E0D6 0%, #D4C8BC 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 200ms var(--ease);
-    }
-    .gallery-thumb:hover { opacity: 0.8; }
-    .gallery-thumb-label {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-      color: var(--color-text-secondary);
+    .img-tag {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg);
+      padding: 8px 14px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--text-2);
+      border: 1px solid var(--border);
     }
 
-    /* Product info panel */
-    .product-panel {
-      padding: 48px 40px;
-      border-right: 1px solid var(--color-border);
+    /* ── Product panel ────────────────────────────────── */
+    .panel {
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+    }
+    .panel-inner {
+      padding: 40px 44px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      flex: 1;
     }
 
-    .product-breadcrumb {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-wide);
-      color: var(--color-text-secondary);
+    .crumb {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--text-3);
     }
-    .product-breadcrumb a:hover { color: var(--color-text-primary); }
+    .crumb a:hover { color: var(--text); }
+    .crumb-sep { color: var(--border-2); }
 
-    .product-name {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
+    .prod-head { display: flex; flex-direction: column; gap: 6px; }
+
+    .prod-name {
+      font-family: var(--serif);
+      font-size: 32px;
       font-weight: 400;
-      line-height: 1.2;
+      line-height: 1.15;
     }
-    .product-subtitle {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      margin-top: 4px;
-    }
-
-    .product-price {
-      font-size: var(--text-lg);
-      font-weight: 500;
+    .prod-sub {
+      font-size: 13px;
+      color: var(--text-2);
+      letter-spacing: .04em;
     }
 
-    /* Divider */
-    .divider {
-      height: 1px;
-      background: var(--color-border);
+    .prod-price {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: .02em;
     }
 
-    /* Color selector */
-    .selector-label {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-widest);
+    hr { border: none; border-top: 1px solid var(--border); }
+
+    /* label */
+    .lbl {
+      font-size: 10px;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--color-text-secondary);
+      color: var(--text-3);
       margin-bottom: 12px;
     }
-    .color-options {
-      display: flex;
-      gap: 10px;
-    }
-    .color-swatch {
-      width: 32px; height: 32px;
+
+    /* Colors */
+    .swatches { display: flex; gap: 10px; }
+    .swatch {
+      width: 30px; height: 30px;
       border-radius: 50%;
       cursor: pointer;
       position: relative;
-      transition: transform 180ms var(--ease);
+      transition: transform 150ms;
     }
-    .color-swatch:hover { transform: scale(1.1); }
-    .color-swatch.active::after {
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.on::after {
       content: '';
       position: absolute;
       inset: -3px;
       border-radius: 50%;
-      border: 1.5px solid var(--color-text-primary);
+      border: 1.5px solid var(--text);
     }
 
-    /* Size selector */
-    .size-grid {
+    /* Sizes */
+    .sizes {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5,1fr);
+      gap: 6px;
     }
-    .size-btn {
+    .sz {
       padding: 10px 0;
-      border: 1px solid var(--color-border);
-      border-radius: 4px;
-      font-size: var(--text-sm);
+      font-size: 13px;
       text-align: center;
-      cursor: pointer;
-      transition: all 180ms var(--ease);
-      background: var(--color-bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: all 150ms;
+      color: var(--text);
     }
-    .size-btn:hover {
-      border-color: var(--color-text-primary);
-    }
-    .size-btn.active {
-      background: var(--color-text-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-text-primary);
-    }
+    .sz:hover { border-color: var(--text); }
+    .sz.on { background: var(--text); color: var(--text-inv); border-color: var(--text); }
 
-    /* Quantity / pack deal */
-    .pack-deals {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pack-option {
+    /* Pack deals */
+    .packs { display: flex; flex-direction: column; gap: 7px; }
+    .pack {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      border: 1px solid var(--color-border);
+      padding: 13px 16px;
+      border: 1px solid var(--border);
       border-radius: 6px;
       cursor: pointer;
-      transition: all 180ms var(--ease);
+      transition: all 150ms;
     }
-    .pack-option:hover { border-color: var(--color-border-strong); }
-    .pack-option.active {
-      border-color: var(--color-accent);
-      background: var(--color-accent-subtle);
+    .pack:hover { border-color: var(--border-2); }
+    .pack.on {
+      border-color: var(--accent);
+      background: var(--accent-sub);
     }
-    .pack-option-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .pack-dot {
+    .pack-l { display: flex; align-items: center; gap: 12px; }
+    .radio {
       width: 16px; height: 16px;
       border-radius: 50%;
-      border: 1.5px solid var(--color-border-strong);
+      border: 1.5px solid var(--border-2);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .pack-option.active .pack-dot {
-      border-color: var(--color-accent);
-      background: var(--color-accent);
+    .pack.on .radio {
+      border-color: var(--accent);
+      background: var(--accent);
     }
-    .pack-option.active .pack-dot::after {
+    .pack.on .radio::after {
       content: '';
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: white;
+      background: #fff;
     }
-    .pack-qty { font-size: var(--text-sm); font-weight: 500; }
-    .pack-label { font-size: var(--text-xs); color: var(--color-text-secondary); }
-    .pack-discount {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-wide);
-      color: var(--color-secondary);
+    .pack-info {}
+    .pack-qty { font-size: 13px; font-weight: 500; }
+    .pack-per { font-size: 11px; color: var(--text-2); margin-top: 1px; }
+    .pack-save {
+      font-size: 10px;
+      letter-spacing: .1em;
       font-weight: 600;
       text-transform: uppercase;
+      color: var(--sage);
     }
-    .pack-option.active .pack-discount { color: var(--color-accent); }
+    .pack.on .pack-save { color: var(--accent); }
 
     /* CTA */
-    .btn-primary {
+    .cta {
       width: 100%;
-      padding: 16px;
-      background: var(--color-accent);
-      color: white;
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
+      padding: 15px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: var(--tracking-wide);
+      letter-spacing: .12em;
       text-transform: uppercase;
-      border-radius: 4px;
-      transition: background 180ms var(--ease), transform 120ms var(--ease);
+      border-radius: 3px;
+      transition: background 150ms, transform 100ms;
     }
-    .btn-primary:hover {
-      background: var(--color-accent-hover);
-      transform: translateY(-1px);
-    }
-    .btn-primary:active { transform: translateY(0); }
+    .cta:hover { background: var(--accent-h); transform: translateY(-1px); }
+    .cta:active { transform: none; }
 
-    /* Fabric section */
-    .fabric-section {
-      background: var(--color-accent-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Fabric card */
+    .fabric-card {
+      background: var(--accent-sub);
+      border-radius: 6px;
+      padding: 18px 20px;
     }
-    .fabric-tag {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-widest);
+    .fabric-eyebrow {
+      font-size: 10px;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      color: var(--color-accent);
+      color: var(--accent);
       font-weight: 600;
+      margin-bottom: 6px;
     }
     .fabric-name {
-      font-family: var(--font-display);
-      font-size: var(--text-md);
+      font-family: var(--serif);
+      font-size: 17px;
+      margin-bottom: 8px;
     }
     .fabric-desc {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      line-height: 1.7;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.75;
     }
 
     /* Accordions */
-    .accordion {
-      border-top: 1px solid var(--color-border);
-    }
-    .accordion-item {
-      border-bottom: 1px solid var(--color-border);
-    }
-    .accordion-header {
+    .acc { border-top: 1px solid var(--border); }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
-      font-size: var(--text-sm);
-      letter-spacing: var(--tracking-wide);
+      padding: 15px 0;
+      font-size: 13px;
+      letter-spacing: .04em;
+      color: var(--text);
       text-align: right;
-      color: var(--color-text-primary);
     }
-    .accordion-icon {
-      font-size: var(--text-md);
-      color: var(--color-text-secondary);
+    .acc-icon {
+      font-size: 18px;
+      color: var(--text-3);
+      line-height: 1;
       transition: transform 200ms var(--ease);
     }
-    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
-    .accordion-body {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-      padding-bottom: 16px;
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+    .acc-body {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.75;
+      padding-bottom: 15px;
       display: none;
     }
-    .accordion-item.open .accordion-body { display: block; }
+    .acc-item.open .acc-body { display: block; }
 
-    /* ── Footer ─────────────────────────────────────────────── */
-    footer {
-      background: var(--color-bg-inverse);
-      color: var(--color-text-inverse);
-      padding: 48px;
+    /* ── Footer ───────────────────────────────────────── */
+    .footer {
+      background: var(--bg-dark);
+      color: var(--text-inv);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 48px;
-      margin-top: 2px;
+      grid-template-columns: 2fr repeat(3,1fr);
+      gap: 0;
+      border-top: 1px solid #2A2A2A;
     }
+    .footer-col {
+      padding: 48px 40px;
+      border-right: 1px solid #2A2A2A;
+    }
+    .footer-col:last-child { border-right: none; }
+    .footer-brand { font-family: var(--serif); font-size: 36px; font-weight: 400; margin-bottom: 16px; }
+    .footer-tagline { font-size: 12px; color: var(--text-3); line-height: 1.8; max-width: 240px; }
     .footer-col-title {
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-widest);
+      font-size: 10px;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      color: var(--color-text-disabled);
-      margin-bottom: 16px;
+      color: var(--text-3);
+      margin-bottom: 18px;
     }
     .footer-col a {
       display: block;
-      font-size: var(--text-sm);
-      color: var(--color-text-inverse);
-      opacity: 0.7;
-      margin-bottom: 8px;
-      transition: opacity 150ms;
+      font-size: 13px;
+      color: rgba(245,240,235,.6);
+      margin-bottom: 10px;
+      transition: color 150ms;
     }
-    .footer-col a:hover { opacity: 1; }
+    .footer-col a:hover { color: var(--text-inv); }
     .footer-bottom {
-      background: var(--color-bg-inverse);
-      border-top: 1px solid #333;
-      padding: 20px 48px;
+      background: var(--bg-dark);
+      border-top: 1px solid #2A2A2A;
+      padding: 16px 56px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .footer-bottom p {
-      font-size: var(--text-xs);
-      color: var(--color-text-disabled);
-      letter-spacing: var(--tracking-wide);
+    .footer-bottom span {
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: .06em;
     }
-
-    /* ── Color palette swatches strip ───────────────────────── */
-    .palette-strip {
-      display: flex;
-      height: 6px;
-    }
-    .palette-strip div { flex: 1; }
   </style>
 </head>
 <body>
 
-  <!-- Palette strip -->
-  <div class="palette-strip">
-    <div style="background:#F5F0EB"></div>
-    <div style="background:#EDE7DF"></div>
-    <div style="background:#C8704A"></div>
-    <div style="background:#B05E3A"></div>
-    <div style="background:#F0DDD4"></div>
-    <div style="background:#8A9E8C"></div>
-    <div style="background:#1A1A1A"></div>
-  </div>
+  <div class="bar">משלוח חינם מעל ₪299 · החזרה חינם תוך 30 יום</div>
 
-  <!-- Announcement -->
-  <div class="announcement">משלוח חינם מעל ₪299</div>
-
-  <!-- Header -->
-  <header>
-    <nav>
-      <a href="#" class="active">01. תחתונים</a>
+  <header class="header">
+    <nav class="header-nav">
+      <a href="#" class="on">01. תחתונים</a>
       <a href="#">02. חולצות</a>
       <a href="#">03. גרביים</a>
     </nav>
+
     <div class="logo">LVN</div>
-    <div class="header-actions">
+
+    <div class="header-right">
       <a href="#">מדריך מידות</a>
-      <a href="#" class="cart-badge">
-        סל
-        <span>3</span>
+      <a href="#">התחברות</a>
+      <a href="#" class="cart-wrap">
+        <span>סל</span>
+        <span class="cart-count">3</span>
       </a>
     </div>
   </header>
 
-  <!-- Hero strip -->
-  <section class="hero-strip">
-    <h1>Same fabric,<br>four different fits.</h1>
-    <p>
-      עשוי מ-Tencel™ Lyocell — סיב שמקורו בעץ ממקורות מתחדשים ומאושרים.
-      מגע רך כמשי, אווריריות מעולה ויכולת טבעית לנידוף לחות.
-    </p>
-    <div class="fit-tags">
-      <div class="fit-tag">
-        <span class="fit-tag-num">01.1</span>
-        <span>Brief — ללא רגל, גזרה צמודה</span>
-      </div>
-      <div class="fit-tag">
-        <span class="fit-tag-num">01.2</span>
-        <span>Trunk — רגל קצרה, גזרה צמודה</span>
-      </div>
-      <div class="fit-tag">
-        <span class="fit-tag-num">01.3</span>
-        <span>Boxer Brief — רגל ארוכה, גזרה צמודה</span>
-      </div>
-      <div class="fit-tag">
-        <span class="fit-tag-num">01.4</span>
-        <span>Loose — רגל ארוכה, גזרה משוחררת</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product -->
-  <main class="product-layout">
+  <div class="page">
 
     <!-- Gallery -->
     <div class="gallery">
-      <div class="gallery-main">
-        <div class="gallery-placeholder">
-          <span class="gallery-placeholder-text">LVN</span>
+
+      <!-- Thumbnail strip (leftmost in RTL = outermost right visually) -->
+      <div class="thumbs">
+        <div class="thumb active"><span class="thumb-label">01</span></div>
+        <div class="thumb t2"><span class="thumb-label">02</span></div>
+        <div class="thumb t3"><span class="thumb-label">03</span></div>
+        <div class="thumb t4"><span class="thumb-label">04</span></div>
+      </div>
+
+      <!-- Main image -->
+      <div class="main-img">
+        <div class="main-img-fill">
+          <span class="main-img-logo">LVN</span>
         </div>
-      </div>
-      <div class="gallery-thumb">
-        <span class="gallery-thumb-label">חזית</span>
-      </div>
-      <div class="gallery-thumb">
-        <span class="gallery-thumb-label">גב</span>
-      </div>
-      <div class="gallery-thumb">
-        <span class="gallery-thumb-label">פרט</span>
-      </div>
-      <div class="gallery-thumb">
-        <span class="gallery-thumb-label">Fabric</span>
-      </div>
-    </div>
-
-    <!-- Info panel -->
-    <div class="product-panel">
-
-      <div class="product-breadcrumb">
-        <a href="#">תחתונים</a>
-        <span>/</span>
-        <span>Boxer Brief</span>
-      </div>
-
-      <div>
-        <h2 class="product-name">LVN 01.3<br>Boxer Brief</h2>
-        <p class="product-subtitle">רגל ארוכה · גזרה צמודה</p>
-      </div>
-
-      <div class="product-price">₪79</div>
-
-      <div class="divider"></div>
-
-      <!-- Color -->
-      <div>
-        <div class="selector-label">צבע — שחור</div>
-        <div class="color-options">
-          <div class="color-swatch active" style="background:#1A1A1A;" title="שחור"></div>
-          <div class="color-swatch" style="background:#5C5650;" title="אפור"></div>
-          <div class="color-swatch" style="background:#EDE7DF; border:1px solid var(--color-border);" title="אבן"></div>
-          <div class="color-swatch" style="background:#C8704A;" title="טרקוטה"></div>
-        </div>
-      </div>
-
-      <!-- Size -->
-      <div>
-        <div class="selector-label">מידה</div>
-        <div class="size-grid">
-          <button class="size-btn">S</button>
-          <button class="size-btn active">M</button>
-          <button class="size-btn">L</button>
-          <button class="size-btn">XL</button>
-          <button class="size-btn">XXL</button>
-        </div>
-      </div>
-
-      <!-- Pack deals -->
-      <div>
-        <div class="selector-label">כמות</div>
-        <div class="pack-deals">
-          <div class="pack-option">
-            <div class="pack-option-left">
-              <div class="pack-dot"></div>
-              <div>
-                <div class="pack-qty">1 יח׳</div>
-                <div class="pack-label">₪79 ליחידה</div>
-              </div>
-            </div>
-          </div>
-          <div class="pack-option active">
-            <div class="pack-option-left">
-              <div class="pack-dot"></div>
-              <div>
-                <div class="pack-qty">3 יח׳</div>
-                <div class="pack-label">₪71 ליחידה</div>
-              </div>
-            </div>
-            <div class="pack-discount">חיסכון 10%</div>
-          </div>
-          <div class="pack-option">
-            <div class="pack-option-left">
-              <div class="pack-dot"></div>
-              <div>
-                <div class="pack-qty">6 יח׳</div>
-                <div class="pack-label">₪69 ליחידה</div>
-              </div>
-            </div>
-            <div class="pack-discount">חיסכון 12%</div>
-          </div>
-          <div class="pack-option">
-            <div class="pack-option-left">
-              <div class="pack-dot"></div>
-              <div>
-                <div class="pack-qty">12 יח׳</div>
-                <div class="pack-label">₪67 ליחידה</div>
-              </div>
-            </div>
-            <div class="pack-discount">חיסכון 15%</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <button class="btn-primary">הוסף לסל — ₪213</button>
-
-      <!-- Fabric -->
-      <div class="fabric-section">
-        <div class="fabric-tag">About the fabric</div>
-        <div class="fabric-name">Tencel™ Lyocell</div>
-        <p class="fabric-desc">
-          סיב שמקורו בעץ ממקורות מתחדשים ומאושרים, המעניק מגע רך כמשי,
-          אווריריות מעולה ויכולת טבעית לנידוף לחות. ידידותי לסביבה ולעור.
-        </p>
-      </div>
-
-      <!-- Accordions -->
-      <div class="accordion">
-        <div class="accordion-item open">
-          <button class="accordion-header" onclick="toggle(this)">
-            <span>הוראות טיפול</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-body">
-            כביסה עד 30°C, ללא מייבש, גיהוץ עד 110°C, ניקוי יבש אסור.
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggle(this)">
-            <span>משלוח והחזרות</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-body">
-            משלוח חינם מעל ₪299. זמן אספקה 3–5 ימי עסקים. החזרה חינם תוך 30 יום.
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggle(this)">
-            <span>מדריך מידות</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-body">
-            S: מותן 70–76 ס״מ · M: 77–84 ס״מ · L: 85–92 ס״מ · XL: 93–102 ס״מ · XXL: 103–112 ס״מ
-          </div>
-        </div>
+        <div class="img-tag">Tencel™ Lyocell · 01.3 Boxer Brief</div>
       </div>
 
     </div>
-  </main>
+
+    <!-- Product panel -->
+    <div class="panel">
+      <div class="panel-inner">
+
+        <div class="crumb">
+          <a href="#">תחתונים</a>
+          <span class="crumb-sep">/</span>
+          <span>Boxer Brief</span>
+        </div>
+
+        <div class="prod-head">
+          <h1 class="prod-name">LVN 01.3<br>Boxer Brief</h1>
+          <p class="prod-sub">רגל ארוכה · גזרה צמודה · Tencel™ Lyocell</p>
+        </div>
+
+        <div class="prod-price">₪79</div>
+
+        <hr />
+
+        <!-- Color -->
+        <div>
+          <div class="lbl">צבע — שחור</div>
+          <div class="swatches">
+            <div class="swatch on"  style="background:#1A1A1A" title="שחור"></div>
+            <div class="swatch"     style="background:#5C5650" title="אפור"></div>
+            <div class="swatch"     style="background:#EDE7DF; border:1px solid #D9D2C9" title="אבן"></div>
+            <div class="swatch"     style="background:#C8704A" title="טרקוטה"></div>
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div>
+          <div class="lbl">מידה</div>
+          <div class="sizes">
+            <button class="sz">S</button>
+            <button class="sz on">M</button>
+            <button class="sz">L</button>
+            <button class="sz">XL</button>
+            <button class="sz">XXL</button>
+          </div>
+        </div>
+
+        <!-- Quantity packs -->
+        <div>
+          <div class="lbl">כמות</div>
+          <div class="packs">
+            <div class="pack">
+              <div class="pack-l">
+                <div class="radio"></div>
+                <div class="pack-info">
+                  <div class="pack-qty">1 יח׳</div>
+                  <div class="pack-per">₪79 ליחידה</div>
+                </div>
+              </div>
+            </div>
+            <div class="pack on">
+              <div class="pack-l">
+                <div class="radio"></div>
+                <div class="pack-info">
+                  <div class="pack-qty">3 יח׳</div>
+                  <div class="pack-per">₪71 ליחידה</div>
+                </div>
+              </div>
+              <div class="pack-save">חיסכון 10%</div>
+            </div>
+            <div class="pack">
+              <div class="pack-l">
+                <div class="radio"></div>
+                <div class="pack-info">
+                  <div class="pack-qty">6 יח׳</div>
+                  <div class="pack-per">₪69 ליחידה</div>
+                </div>
+              </div>
+              <div class="pack-save">חיסכון 12%</div>
+            </div>
+            <div class="pack">
+              <div class="pack-l">
+                <div class="radio"></div>
+                <div class="pack-info">
+                  <div class="pack-qty">12 יח׳</div>
+                  <div class="pack-per">₪67 ליחידה</div>
+                </div>
+              </div>
+              <div class="pack-save">חיסכון 15%</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta">הוסף לסל &mdash; ₪213</button>
+
+        <!-- Fabric -->
+        <div class="fabric-card">
+          <div class="fabric-eyebrow">About the Fabric</div>
+          <div class="fabric-name">Tencel™ Lyocell</div>
+          <p class="fabric-desc">
+            סיב שמקורו בעץ ממקורות מתחדשים ומאושרים. מעניק מגע רך כמשי,
+            אווריריות מעולה ויכולת טבעית לנידוף לחות — ידידותי לסביבה ולעור.
+          </p>
+        </div>
+
+        <!-- Accordions -->
+        <div class="acc">
+          <div class="acc-item open">
+            <button class="acc-btn" onclick="tog(this)">
+              <span>הוראות טיפול</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-body">
+              כביסה עד 30°C · ללא מייבש · גיהוץ עד 110°C · ניקוי יבש אסור
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" onclick="tog(this)">
+              <span>משלוח והחזרות</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-body">
+              משלוח חינם מעל ₪299. זמן אספקה 3–5 ימי עסקים. החזרה חינם תוך 30 יום.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" onclick="tog(this)">
+              <span>מדריך מידות</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-body">
+              S: מותן 70–76 ס״מ · M: 77–84 ס״מ · L: 85–92 ס״מ · XL: 93–102 ס״מ · XXL: 103–112 ס״מ
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
-  <footer>
+  <div class="footer">
     <div class="footer-col">
-      <div class="footer-col-title">המוצרים</div>
+      <div class="footer-brand">LVN</div>
+      <div class="footer-tagline">
+        לבשה פנימית ממוקד איכות. Tencel™ Lyocell.<br>
+        תוצרת אתית, עיצוב ישראלי.
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">קולקציה</div>
       <a href="#">תחתונים</a>
       <a href="#">חולצות</a>
       <a href="#">גרביים</a>
@@ -752,45 +691,48 @@
       <a href="#">אודות</a>
       <a href="#">קיימות</a>
       <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
     </div>
-  </footer>
+  </div>
   <div class="footer-bottom">
-    <p>LVN © 2026</p>
-    <p>כל הזכויות שמורות</p>
+    <span>© LVN 2026</span>
+    <span>כל הזכויות שמורות</span>
   </div>
 
   <script>
-    function toggle(btn) {
-      const item = btn.closest('.accordion-item');
-      item.classList.toggle('open');
+    function tog(btn) {
+      btn.closest('.acc-item').classList.toggle('open');
     }
 
-    // Color swatch interaction
-    document.querySelectorAll('.color-swatch').forEach(swatch => {
-      swatch.addEventListener('click', () => {
-        swatch.closest('.color-options').querySelectorAll('.color-swatch')
-          .forEach(s => s.classList.remove('active'));
-        swatch.classList.add('active');
-      });
-    });
+    document.querySelectorAll('.swatch').forEach(s =>
+      s.addEventListener('click', () => {
+        s.closest('.swatches').querySelectorAll('.swatch').forEach(x => x.classList.remove('on'));
+        s.classList.add('on');
+        s.closest('.swatches').previousElementSibling.textContent =
+          'צבע — ' + (s.title || '');
+      })
+    );
 
-    // Size button interaction
-    document.querySelectorAll('.size-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.closest('.size-grid').querySelectorAll('.size-btn')
-          .forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
+    document.querySelectorAll('.sz').forEach(b =>
+      b.addEventListener('click', () => {
+        b.closest('.sizes').querySelectorAll('.sz').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+      })
+    );
 
-    // Pack option interaction
-    document.querySelectorAll('.pack-option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        opt.closest('.pack-deals').querySelectorAll('.pack-option')
-          .forEach(o => o.classList.remove('active'));
-        opt.classList.add('active');
-      });
-    });
+    document.querySelectorAll('.pack').forEach(p =>
+      p.addEventListener('click', () => {
+        p.closest('.packs').querySelectorAll('.pack').forEach(x => x.classList.remove('on'));
+        p.classList.add('on');
+      })
+    );
+
+    document.querySelectorAll('.thumb').forEach(t =>
+      t.addEventListener('click', () => {
+        t.closest('.thumbs').querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+      })
+    );
   </script>
 </body>
 </html>

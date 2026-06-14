@@ -8,30 +8,31 @@
 
   /* ── Color Palette ─────────────────────────────────────── */
 
-  /* Neutrals */
-  --color-bg-primary:       #F5F0EB;   /* off-white warm — main background */
-  --color-bg-secondary:     #EDE7DF;   /* slightly deeper warm white — cards, panels */
-  --color-bg-inverse:       #1A1A1A;   /* near-black — inverted sections */
+  /* Neutrals — extracted from LVN brand PDF */
+  --color-bg-primary:       #FFFFF7;   /* warm off-white — main background (brand original) */
+  --color-bg-secondary:     #F5F5EC;   /* slightly deeper — cards, panels */
+  --color-bg-inverse:       #0B0B0E;   /* near-black — inverted sections (brand original) */
 
-  --color-text-primary:     #1A1A1A;   /* charcoal — headings, body */
-  --color-text-secondary:   #5C5650;   /* muted warm grey — labels, captions */
-  --color-text-inverse:     #F5F0EB;   /* off-white — text on dark backgrounds */
-  --color-text-disabled:    #B0A89E;   /* light warm grey — disabled states */
+  --color-text-primary:     #0B0B0E;   /* near-black — headings, body (brand original) */
+  --color-text-secondary:   #7F7F7F;   /* mid grey — labels, captions (brand original) */
+  --color-text-inverse:     #FFFFF7;   /* warm off-white — text on dark backgrounds */
+  --color-text-disabled:    #B8B8B8;   /* light grey — disabled states */
 
-  /* Accent */
-  --color-accent:           #C8704A;   /* terracotta — CTAs, highlights, active states */
-  --color-accent-hover:     #B05E3A;   /* darker terracotta — hover */
-  --color-accent-subtle:    #F0DDD4;   /* pale blush — accent backgrounds, badges */
+  /* Accent — brand orange #FF7E30 (extracted from PDF, used 15x) */
+  --color-accent:           #FF7E30;   /* brand orange — CTAs, highlights, active states */
+  --color-accent-hover:     #E05E10;   /* darkened -20% — hover */
+  --color-accent-subtle:    #FFE8D4;   /* 10% tint — accent backgrounds, badges */
+  --color-accent-on:        #0B0B0E;   /* text ON accent bg — passes 4.5:1 contrast */
 
-  /* Secondary */
-  --color-secondary:        #8A9E8C;   /* sage — secondary actions, success states */
-  --color-secondary-hover:  #728074;   /* deeper sage — hover */
-  --color-secondary-subtle: #DDE8DE;   /* pale sage — secondary backgrounds */
+  /* Secondary — neutral complement to the orange */
+  --color-secondary:        #5C5C5C;   /* dark grey — secondary actions */
+  --color-secondary-hover:  #3A3A3A;   /* deeper grey — hover */
+  --color-secondary-subtle: #EBEBEB;   /* light grey — secondary backgrounds */
 
   /* Utility */
-  --color-border:           #D9D2C9;   /* warm light grey — dividers, input borders */
-  --color-border-strong:    #A89E94;   /* medium warm grey — focused inputs, emphasis */
-  --color-surface-overlay:  rgba(26, 26, 26, 0.48); /* scrim — modals, drawers */
+  --color-border:           #E0E0D8;   /* warm light grey — dividers, input borders */
+  --color-border-strong:    #7F7F7F;   /* mid grey — focused inputs, emphasis */
+  --color-surface-overlay:  rgba(11, 11, 14, 0.52); /* scrim — modals, drawers */
 
 
   /* ── Typography ─────────────────────────────────────────── */
@@ -107,20 +108,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg-primary:     #1A1A1A;
-    --color-bg-secondary:   #242220;
-    --color-bg-inverse:     #F5F0EB;
+    --color-bg-primary:     #0B0B0E;
+    --color-bg-secondary:   #18181C;
+    --color-bg-inverse:     #FFFFF7;
 
-    --color-text-primary:   #F5F0EB;
-    --color-text-secondary: #A89E94;
-    --color-text-inverse:   #1A1A1A;
-    --color-text-disabled:  #5C5650;
+    --color-text-primary:   #FFFFF7;
+    --color-text-secondary: #9A9A9A;
+    --color-text-inverse:   #0B0B0E;
+    --color-text-disabled:  #4A4A4A;
 
-    --color-border:         #2E2B28;
-    --color-border-strong:  #4A4540;
+    --color-border:         #222228;
+    --color-border-strong:  #444448;
 
-    --color-accent-subtle:  #3D2318;
-    --color-secondary-subtle: #1E2E1F;
+    --color-accent-subtle:  #3D1E08;
+    --color-secondary-subtle: #252525;
   }
 }
 
@@ -131,7 +132,8 @@
   :root {
     --color-text-primary:  #000000;
     --color-border:        #000000;
-    --color-accent:        #8B3A1F;  /* darkened for 4.5:1 on white */
+    --color-accent:        #B84800;  /* darkened for 4.5:1 on #FFFFF7 */
+    --color-accent-on:     #FFFFF7;
   }
 }
 
